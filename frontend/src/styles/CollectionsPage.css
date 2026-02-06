@@ -1,0 +1,330 @@
+.collections-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.collections-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.collections-header h1 {
+  font-size: 32px;
+  color: #333;
+}
+
+.create-button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+.create-button:hover:not(:disabled) {
+  background-color: #45a049;
+}
+
+.create-form {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.create-form input,
+.create-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.create-form button {
+  align-self: flex-start;
+}
+
+.create-form button[type='submit'] {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.create-form .cancel {
+  background-color: #f44336;
+  color: white;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  z-index: 3200;
+  padding: 16px;
+}
+
+.modal-form {
+  width: min(520px, 100%);
+}
+
+.modal-form h2 {
+  margin: 0 0 8px 0;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.modal-actions button {
+  min-width: 120px;
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.collection-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.collection-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.collection-card h2 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.collection-card p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.collection-card p.description {
+  margin-bottom: 15px;
+}
+
+.map-preview {
+  width: 100%;
+  margin-bottom: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.collection-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: 4px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.view-button {
+  flex: 1;
+  background-color: #2196F3;
+  color: white;
+  padding: 8px 12px;
+}
+
+.view-button:hover {
+  background-color: #0b7dda;
+}
+
+.edit-button {
+  flex: 1;
+  background-color: #FF9800;
+  color: white;
+  padding: 8px 12px;
+}
+
+.edit-button:hover {
+  background-color: #e68900;
+}
+
+.delete-button {
+  flex: 1;
+  background-color: #f44336;
+  color: white;
+  padding: 8px 12px;
+}
+
+.delete-button:hover {
+  background-color: #da190b;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+  font-size: 16px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .collections-container {
+    padding: 15px;
+  }
+
+  .collections-header {
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .collections-header h1 {
+    font-size: 24px;
+    width: 100%;
+  }
+
+  .create-button {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .create-form {
+    padding: 15px;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .modal-form {
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 0;
+  }
+
+  .modal-actions {
+    gap: 10px;
+  }
+
+  .modal-actions button {
+    width: 50%;
+    min-width: 0;
+  }
+
+  .collections-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .collection-card {
+    padding: 15px;
+  }
+
+  .collection-card h2 {
+    font-size: 18px;
+  }
+
+  .collection-card p {
+    font-size: 13px;
+  }
+
+  .map-preview {
+    height: 200px;
+    margin-bottom: 12px;
+  }
+
+  .collection-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+  }
+
+  .stat-value {
+    font-size: 13px;
+  }
+
+  .card-actions {
+    gap: 8px;
+  }
+
+  .view-button,
+  .edit-button,
+  .delete-button {
+    padding: 10px 8px;
+    font-size: 12px;
+    min-height: 44px;
+  }
+
+  .empty-state {
+    padding: 40px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .collections-grid {
+    gap: 12px;
+  }
+
+  .collection-card {
+    padding: 12px;
+  }
+
+  .card-actions {
+    flex-direction: column;
+  }
+
+  .view-button,
+  .edit-button,
+  .delete-button {
+    width: 100%;
+  }
+
+  .collection-stats {
+    grid-template-columns: 1fr;
+  }
+}
