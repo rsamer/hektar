@@ -1,0 +1,292 @@
+.zones-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.zones-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.back-button {
+  background-color: #757575;
+  color: white;
+  padding: 8px 16px;
+}
+
+.back-button:hover {
+  background-color: #616161;
+}
+
+.zones-header h1 {
+  flex: 1;
+  text-align: center;
+  font-size: 24px;
+  color: #333;
+}
+
+.zone-create-button {
+  min-width: 44px;
+}
+
+.create-zone-symbol {
+  display: none;
+}
+
+.create-zone-text {
+  display: inline;
+}
+
+.zones-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.zones-sidebar {
+  width: 300px;
+  background: white;
+  border-right: 1px solid #ddd;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.zones-sidebar h2 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.zones-sidebar ul {
+  list-style: none;
+}
+
+.zones-sidebar li {
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.zones-sidebar li:hover {
+  background-color: #e8e8e8;
+}
+
+.zones-sidebar li.active {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.zone-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.zone-area {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.zones-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.zones-main h2 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.description {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.zone-details {
+  background: white;
+  padding: 15px;
+  border-radius: 4px;
+  margin-top: 20px;
+}
+
+.zone-details h3 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.zone-details p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.no-selection {
+  text-align: center;
+  color: #999;
+  padding: 40px;
+  font-size: 16px;
+}
+
+.error {
+  padding: 20px;
+  background-color: #fee;
+  color: #c33;
+  border-radius: 4px;
+  margin: 20px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .zones-container {
+    height: auto;
+  }
+
+  .zones-header {
+    position: sticky;
+    top: 0;
+    z-index: 2200;
+    padding: max(env(safe-area-inset-top), 10px) 14px 10px 14px;
+    min-height: 58px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #ececec;
+  }
+
+  .zones-header h1 {
+    font-size: 17px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .back-button {
+    background: transparent;
+    color: #007aff;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .zone-create-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .create-zone-symbol {
+    display: inline;
+  }
+
+  .create-zone-text {
+    display: none;
+  }
+
+  .zones-content {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .zones-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+    padding: 15px;
+    max-height: 200px;
+    overflow-x: auto;
+    display: flex;
+    gap: 10px;
+  }
+
+  .zones-sidebar h2 {
+    display: none;
+  }
+
+  .zones-sidebar ul {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .zones-sidebar li {
+    margin-bottom: 0;
+    padding: 8px 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .zone-area {
+    display: none;
+  }
+
+  .zones-main {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+  }
+
+  .zones-main h2 {
+    font-size: 20px;
+  }
+
+  .zone-details {
+    padding: 12px;
+  }
+
+  .no-selection {
+    padding: 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .zones-header {
+    padding: max(env(safe-area-inset-top), 8px) 10px 8px 10px;
+  }
+
+  .zones-header h1 {
+    font-size: 16px;
+  }
+
+  .zones-sidebar {
+    max-height: 150px;
+    padding: 12px;
+  }
+
+  .zones-sidebar li {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .zones-main {
+    padding: 12px;
+  }
+
+  .zones-main h2 {
+    font-size: 18px;
+  }
+}
