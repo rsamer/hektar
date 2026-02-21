@@ -1,0 +1,404 @@
+.create-zone-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.create-zone-container .back-button {
+  background-color: #757575;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.create-zone-container h1 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.create-zone-form {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.coordinates-list {
+  margin: 15px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coordinate-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+@media (max-width: 600px) {
+  .coordinate-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.coordinate-row input {
+  width: 100%;
+}
+
+.coordinate-row .delete-button {
+  background-color: #f44336;
+  color: white;
+  padding: 10px 15px;
+}
+
+.coordinate-row .delete-button:hover {
+  background-color: #da190b;
+}
+
+.secondary-button {
+  background-color: #2196F3;
+  color: white;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.secondary-button:hover {
+  background-color: #0b7dda;
+}
+
+.primary-button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  width: 100%;
+}
+
+.primary-button:hover:not(:disabled) {
+  background-color: #45a049;
+}
+
+.primary-button:disabled {
+  background-color: #ccc;
+}
+
+/* Map view styling */
+.map-view {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: white;
+  padding: 15px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.map-modal-overlay,
+.point-delete-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  z-index: 3200;
+  padding: 16px;
+}
+
+.map-modal-content {
+  background: #fff;
+  border-radius: 12px;
+  width: min(960px, 100%);
+  max-height: min(92vh, 900px);
+  overflow: auto;
+  padding: 16px;
+}
+
+.map-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.map-modal-close {
+  background: #f1f1f1;
+  color: #333;
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+.map-modal-hint {
+  color: #666;
+  font-size: 13px;
+  margin: 0 0 12px 0;
+}
+
+.map-modal-body {
+  position: relative;
+}
+
+.map-modal-body .map-container {
+  height: min(68vh, 560px);
+}
+
+.map-toggle-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 450;
+  background: white;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-weight: 700;
+}
+
+.point-delete-modal {
+  background: white;
+  border-radius: 12px;
+  width: min(420px, 100%);
+  padding: 16px;
+}
+
+.point-delete-modal p {
+  margin: 0 0 14px 0;
+}
+
+.point-delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.point-delete-actions .secondary-button,
+.point-delete-actions .delete-button {
+  margin-top: 0;
+}
+
+.gps-warning-banner {
+  background: #ffe7cc;
+  color: #8a4b00;
+  border: 1px solid #ffc98a;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.live-toggle-button {
+  border: 1px solid #d0d0d0;
+  background: #f7f7f7;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.live-toggle-button.active {
+  background: #fff1f1;
+  border-color: #ff7d7d;
+  color: #c62828;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bdbdbd;
+}
+
+.live-dot.active {
+  background: #ff3b30;
+  box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.8);
+  animation: livePulse 1.2s infinite;
+}
+
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.8); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 59, 48, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+}
+
+.live-map-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3350;
+  background: #111;
+  display: flex;
+  flex-direction: column;
+  padding: max(env(safe-area-inset-top), 10px) 10px calc(env(safe-area-inset-bottom) + 10px) 10px;
+}
+
+.live-map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.live-title {
+  color: white;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.live-map-body {
+  position: relative;
+  flex: 1;
+}
+
+.live-map-body .map-container {
+  height: 100%;
+  border-radius: 10px;
+}
+
+.gps-warning-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 3410;
+  background: rgba(255, 231, 204, 0.96);
+  color: #8a4b00;
+  border: 1px solid #ffc98a;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.live-add-button {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  z-index: 3410;
+  border: none;
+  border-radius: 999px;
+  padding: 15px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, #ff5f6d, #ffc371);
+  box-shadow: 0 8px 24px rgba(255, 95, 109, 0.45);
+}
+
+.live-add-button:disabled {
+  background: #c7c7c7;
+  box-shadow: none;
+  color: #7a7a7a;
+}
+
+/* Ensure important overlays stay above leaflet controls */
+.leaflet-control-container .leaflet-top,
+.leaflet-control-container .leaflet-bottom {
+  z-index: 400;
+}
+
+.map-container {
+  width: 100%;
+  height: 400px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.map-info {
+  background: #f9f9f9;
+  padding: 12px 15px;
+  border-radius: 4px;
+  border-left: 4px solid #4CAF50;
+}
+
+.map-info p {
+  color: #666;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Error message styling */
+.error-message {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 12px 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  border-left: 4px solid #c62828;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .create-zone-container {
+    padding: 15px;
+  }
+
+  .create-zone-form {
+    padding: 20px;
+  }
+
+  .create-zone-container h1 {
+    font-size: 24px;
+  }
+
+  .map-container {
+    height: 300px;
+  }
+
+  .map-modal-content {
+    padding: 12px;
+  }
+
+  .map-modal-body .map-container {
+    height: min(60vh, 460px);
+  }
+
+  .live-map-overlay {
+    padding: max(env(safe-area-inset-top), 8px) 8px calc(env(safe-area-inset-bottom) + 8px) 8px;
+  }
+
+  .coordinate-row {
+    grid-template-columns: 1fr;
+  }
+
+  .coordinate-row .delete-button {
+    width: 100%;
+  }
+}
