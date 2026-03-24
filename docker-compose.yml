@@ -1,0 +1,47 @@
+services:
+  backend:
+    build: ./backend
+    container_name: hektar-backend
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      SECRET_KEY: ${SECRET_KEY:-}
+      DATABASE_URL: sqlite:////app/data/hektar.db
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    volumes:
+      - ./backend/app:/app/app
+      - hektar-data:/app/data
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - hektar
+
+  frontend:
+    build:
+      context: ./frontend
+      target: development
+    container_name: hektar-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+    command: npm run dev -- --host 0.0.0.0
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - hektar
+
+volumes:
+  hektar-data:
+
+networks:
+  hektar:
+    driver: bridge
