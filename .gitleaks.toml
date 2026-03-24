@@ -1,0 +1,16 @@
+# Hektar secret-scanning configuration.
+# Extends the upstream default ruleset; add allowlist entries below only for
+# values that are provably not secrets.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Documented placeholders and test fixtures"
+paths = [
+    '''\.env\.example$''',
+    '''^backend/tests/''',
+]
+regexes = [
+    # The example key in the docs is an instruction, not a credential.
+    '''openssl rand -hex 32''',
+]
