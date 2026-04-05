@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Blocks a commit that would introduce a secret, or an environment file.
+set -euo pipefail
+
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$staged" ] && exit 0
+
+# 1. Never allow a real .env or a database file through, whatever .gitignore says.
+blocked=$(printf '%s\n' "$staged" | grep -E '(^|/)\.env$|(^|/)\.env\.[^/]*$|\.db$|\.sqlite3?$' | grep -v '\.env\.example$' || true)
+if [ -n "$blocked" ]; then
+    echo "pre-commit: refusing to commit environment or database files:" >&2
+    printf '  %s\n' $blocked >&2
+    echo "Remove them with: git restore --staged <file>" >&2
+    exit 1
+fi
+
+# 2. Run gitleaks over the staged changes when it is installed.
+if command -v gitleaks >/dev/null 2>&1; then
+    if ! gitleaks protect --staged --redact --config .gitleaks.toml; then
+        echo "pre-commit: gitleaks found a potential secret in the staged changes." >&2
+        echo "Fix it, or add a justified allowlist entry to .gitleaks.toml." >&2
+        exit 1
+    fi
+else
+    echo "pre-commit: gitleaks not installed; running file checks only." >&2
+    echo "  brew install gitleaks" >&2
+fi
