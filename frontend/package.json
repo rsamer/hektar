@@ -28,6 +28,6 @@
     "typescript": "^5.2.2",
     "vite": "^5.0.8"
   },
-  "description": "Web client for Hektar: zone collections, GPS coordinate entry and polygon area display.",
+  "description": "Web client for Hektar: a record of the land you own, captured by GPS and measured by area.",
   "license": "MIT"
 }

@@ -166,6 +166,12 @@ credentialed requests.
 **Schema changes are not showing up** — tables are only created if they do not
 exist. Remove the database file (or `docker compose down -v`) and restart.
 
+**Live GPS mode does nothing on a phone yet** — the page is being served over plain
+HTTP. `navigator.geolocation` is only available in a secure context, so it works
+on `localhost` during development but not on `http://<ip>:5173`. Put the
+instance behind HTTPS, or use a tunnel that terminates TLS, and add the resulting
+origin to `CORS_ORIGINS`.
+
 **Stale frontend types** — remove `node_modules/.vite` and `*.tsbuildinfo`, then
 rebuild.
 

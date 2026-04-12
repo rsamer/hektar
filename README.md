@@ -3,32 +3,75 @@
 [![CI](https://github.com/USERNAME/REPOSITORY/actions/workflows/ci.yml/badge.svg)](https://github.com/USERNAME/REPOSITORY/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A self-hosted web application for mapping areas of land and measuring how big
-they are.
+A self-hosted web application for keeping track of the land you own — where each
+piece is, what shape it is and how big.
+
+> **Early stage.** Hektar is usable today — you can walk a boundary, store it and
+> get its area — but it is a young project. The data model still moves, there are
+> no database migrations yet (a schema change means starting the database over),
+> and everything under [Where it is heading](#where-it-is-heading) is an
+> intention rather than a feature. Expect rough edges and breaking changes.
 
 ---
 
 ## What it is
 
-Hektar is for anyone who needs to draw the outline of a piece of land and know
-how big it is.
+Hektar is a record of the land you own. Each piece is stored as its outline on a
+map, with the area worked out from that outline, so you have one place that says
+what you hold and how much of it there is.
 
-You walk or trace the edge of the land, save the corner points, and Hektar joins
-them into a shape, draws it on a map, and works out the area inside — in square
-metres, shown as hectares and acres. There are three ways to add a point: tap it
-on a satellite map, type the coordinates in decimal degrees or in
-degrees/minutes/seconds, or paste a whole list at once from a handheld GPS or a
-spreadsheet. On a phone outdoors, live mode reads the device's GPS so you can add
-your current position while standing on each corner.
+The main way to add a piece of land is to walk it. Take your phone to the
+property, turn on live GPS mode, and tap to capture a point as you stand on each
+corner. Hektar joins the points into a shape, draws it on a map, and calculates
+the area inside — in square metres, shown as hectares and acres. The reading
+shows the GPS accuracy at each point, so you can see how much to trust it.
+
+You run the whole thing yourself — on a home server, a NAS, a spare machine or a
+small VPS — so the record of what you own stays on hardware you control. Once it
+is running, open its address in the browser on your phone and take the phone to
+the property. There is no app to install and no account with anyone else; the
+phone only needs to reach the URL. See
+[Walking your land with a phone](#walking-your-land-with-a-phone) for the one
+setup detail that matters.
+
+If you cannot get to the land, or you already have the numbers, there are three
+other ways in: tap the corners on a satellite map, type the coordinates in
+decimal degrees or degrees/minutes/seconds, or paste a whole list at once from a
+handheld GPS or a spreadsheet.
 
 Records are kept in two levels. A **zone** is one connected piece of land: a
 single shape with a name, an optional description, its corner points and its
-area. A **collection** is a group of related zones, and shows their combined
-area. Every account sees only its own data.
+area. A **collection** groups related zones — everything on one property, for
+example — and shows their combined area. Every account sees only its own data.
 
 The whole thing runs from a single `docker compose up`, stores data in a local
 SQLite file, and depends on no third-party service beyond map tiles. The
 interface ships in German (the default) and English.
+
+### Where it is heading
+
+Measuring land is the first half of the idea. Three things are intended to
+follow. **None of them exists yet** — they are here so you know what the project
+is aiming at, not what it does.
+
+**Knowing what your land is worth.** The aim is for each zone to carry enough
+information to estimate what it would fetch if you sold it: the condition of the
+land, road access and street infrastructure, what is nearby, and the other things
+that move the price. Today a zone holds its outline, its area and a free-text
+description, and Hektar puts no value on anything.
+
+**A mobile app.** Capturing a boundary means being outdoors with a phone, and a
+browser is an awkward place to do that, and it is the reason for the HTTPS
+requirement in [Walking your land with a phone](#walking-your-land-with-a-phone).
+The plan is a native app that talks to the same API and replaces
+the browser for capture work. The shape of the code already points that way: the
+backend is a plain REST API and the React frontend is only one client of it.
+
+**A self-hosted backend.** Running your own server is a real barrier for someone who
+just wants to measure their field. The longer-term intent is a hosted instance
+that the mobile app talks to, so using Hektar means installing an app rather than
+administering a service. Self-hosting stays possible either way — the licence and
+the Compose setup are not going anywhere.
 
 ### What it is not
 
@@ -128,6 +171,36 @@ npm run dev
 
 Vite proxies `/api` to `http://localhost:8000`, so both servers need to be
 running.
+
+---
+
+## Walking your land with a phone
+
+Capturing a boundary on foot is the main way to use Hektar, and it needs one
+thing to be set up correctly.
+
+**Live GPS mode only works over HTTPS.** Browsers hand out a device's location
+only in a *secure context*, which means an `https://` address or `localhost`. A
+self-hosted instance opened on a phone as `http://192.168.1.10:5173` will load
+and show maps quite happily, but the browser will refuse to give it your
+position and live mode will stay empty. This catches people out, because
+everything else about the page looks fine.
+
+So:
+
+1. Run Hektar somewhere your phone can reach — the same home network is enough,
+   or a small VPS if you want it available away from home.
+2. Put it behind HTTPS. A reverse proxy such as Caddy or nginx with a
+   certificate is the usual way; a certificate from your own internal authority
+   works too, as long as the phone trusts it.
+3. Add that address to `CORS_ORIGINS` (see [Configuration](#configuration)).
+   It must be the exact origin you load in the browser — a wildcard will not do.
+4. On the phone, open the address, log in, start a new zone, and turn on live
+   mode. Walk to each corner of the land, wait for the accuracy reading to
+   settle, and tap to capture the point.
+
+The area updates as you go, so you can see the shape and its size take form
+before you save anything.
 
 ---
 
@@ -384,7 +457,7 @@ Before exposing Hektar to a network:
 - [ ] Set `SECRET_KEY` from `openssl rand -hex 32`
 - [ ] Set `ENVIRONMENT=production` so a missing key fails loudly
 - [ ] Set `CORS_ORIGINS` to your real frontend origin
-- [ ] Terminate TLS in front of the API — credentials and tokens travel in the clear otherwise
+- [ ] Terminate TLS in front of the API — credentials and tokens travel in the clear otherwise, and live GPS mode will not work at all without it
 - [ ] Build the frontend production image (`docker build --target production ./frontend`), which serves the static bundle through nginx instead of the Vite dev server
 - [ ] Move off SQLite if more than one backend process will run
 - [ ] Back up the database volume (`hektar-data`)
@@ -394,6 +467,12 @@ Before exposing Hektar to a network:
 
 ## Roadmap
 
+- Per-zone details that feed a valuation: condition of the land, road access,
+  street infrastructure, utilities, what borders it
+- Estimated sale value from those details, with the reasoning shown rather than
+  a bare number
+- A native mobile app for capturing boundaries, talking to the same API
+- A hosted backend, so using Hektar does not require running a server
 - Geodesic area calculation on the WGS84 ellipsoid
 - GeoJSON and KML export, and import from file
 - Database migrations (Alembic)
