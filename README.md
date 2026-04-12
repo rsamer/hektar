@@ -1,6 +1,6 @@
 # Hektar
 
-[![CI](https://github.com/USERNAME/REPOSITORY/actions/workflows/ci.yml/badge.svg)](https://github.com/USERNAME/REPOSITORY/actions/workflows/ci.yml)
+[![CI](https://github.com/rsamer/hektar/actions/workflows/ci.yml/badge.svg)](https://github.com/rsamer/hektar/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A self-hosted web application for keeping track of the land you own — where each
@@ -133,7 +133,7 @@ not replace a licensed surveyor or professional measuring equipment.
 ### With Docker Compose
 
 ```bash
-git clone https://github.com/USERNAME/hektar.git
+git clone https://github.com/rsamer/hektar.git
 cd hektar
 cp .env.example backend/.env      # then set SECRET_KEY
 docker compose up --build
